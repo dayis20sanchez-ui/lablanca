@@ -1,0 +1,232 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>La Blanca - Pedidos Dic 24 y 31</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header General -->
+    <header>
+      <h1>La Blanca - Pedidos Dic 24 y 31</h1>
+      <div class="logo-container">
+        <!-- Reemplaza con tu logo -->
+        <img src="logo.png" alt="Logo Carnicería" id="logo-img">
+      </div>
+    </header>
+
+    <!-- Botones de navegación principal -->
+    <div class="nav-buttons no-print">
+      <button type="button" onclick="mostrarVista('vista-preparados')">Preparados</button>
+      <button type="button" onclick="mostrarVista('vista-natural')">Natural</button>
+      <button type="button" onclick="mostrarVista('vista-listado')" class="btn-secondary">Administrador</button>
+    </div>
+
+    <!-- SECTOR PREPARADOS -->
+    <div id="vista-preparados" class="vista card">
+      <h2>Pedidos "Preparados"</h2>
+      <form id="form-preparados">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prep_nombre">Nombre:</label>
+            <input type="text" id="prep_nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="prep_apellido">Apellido:</label>
+            <input type="text" id="prep_apellido" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prep_telefono">Teléfono:</label>
+          <input type="text" id="prep_telefono" required>
+        </div>
+
+        <div class="form-group">
+          <label for="num_charolas">N° de Charolas:</label>
+          <input type="number" id="num_charolas" min="1" onchange="generarCharolasPreparados()">
+        </div>
+
+        <!-- Contenedor dinámico según N° de Charolas -->
+        <div id="contenedor-charolas"></div>
+
+        <div class="form-group">
+          <label for="prep_fecha">Fecha de Entrega:</label>
+          <select id="prep_fecha">
+            <option value="24 DIC">24 DIC</option>
+            <option value="31 DIC">31 DIC</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prep_acuenta">Acuenta ($):</label>
+            <input type="number" id="prep_acuenta" value="0" min="0" step="0.5" oninput="calcularTotalesPreparados()">
+          </div>
+          <div class="form-group">
+            <label for="prep_resta">Resta ($):</label>
+            <input type="text" id="prep_resta" readonly value="0.00">
+          </div>
+        </div>
+
+        <div class="form-row no-print">
+          <button type="button" onclick="guardarPedidoPreparado()">Guardar</button>
+          <button type="button" onclick="limpiarFormularioPreparados()" class="btn-secondary">Hacer Otro</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SECTOR NATURAL -->
+    <div id="vista-natural" class="vista card" style="display:none;">
+      <h2>Pedidos "Natural"</h2>
+      <form id="form-natural">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nat_nombre">Nombre:</label>
+            <input type="text" id="nat_nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="nat_apellido">Apellido:</label>
+            <input type="text" id="nat_apellido" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="nat_telefono">Teléfono:</label>
+          <input type="text" id="nat_telefono" required>
+        </div>
+
+        <div id="contenedor-carnes-naturales">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tipo de carne:</label>
+              <input type="text" class="nat-carne" placeholder="Ej. Lomo, Pierna...">
+            </div>
+            <div class="form-group">
+              <label>Kilos:</label>
+              <input type="number" class="nat-kilos" value="0" min="0" step="0.5">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group no-print">
+          <button type="button" onclick="agregarCarneNatural()" class="btn-secondary">Otro tipo de carne</button>
+        </div>
+
+        <div class="form-group">
+          <label for="nat_fecha">Fecha de Entrega:</label>
+          <select id="nat_fecha">
+            <option value="24 DIC">24 DIC</option>
+            <option value="31 DIC">31 DIC</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="nat_acuenta">Acuenta ($):</label>
+          <input type="number" id="nat_acuenta" value="0" min="0" step="0.5">
+        </div>
+
+        <div class="form-row no-print">
+          <button type="button" onclick="guardarPedidoNatural()">Guardar</button>
+          <button type="button" onclick="mostrarVista('vista-preparados')" class="btn-secondary">Ir a inicio</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- SECTOR VER / IMPRIMIR LISTADO -->
+    <div id="vista-listado" class="vista card" style="display:none;">
+      <div class="listado-header">
+        <h2>Listado General de Pedidos</h2>
+        <button type="button" onclick="imprimirListado()" class="no-print">Imprimir Listado</button>
+      </div>
+
+      <!-- Tabla 24 DIC -->
+      <section class="bloque-tabla">
+        <h3>Pedidos - 24 DIC</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>N° Pedido</th>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Detalle</th>
+              <th>Acuenta</th>
+              <th>Resta</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pedidos-24"></tbody>
+        </table>
+      </section>
+
+      <!-- Tabla 31 DIC -->
+      <section class="bloque-tabla">
+        <h3>Pedidos - 31 DIC</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>N° Pedido</th>
+              <th>Cliente</th>
+              <th>Teléfono</th>
+              <th>Tipo</th>
+              <th>Fecha</th>
+              <th>Detalle</th>
+              <th>Acuenta</th>
+              <th>Resta</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-pedidos-31"></tbody>
+        </table>
+      </section>
+
+      <!-- Conteo Total de Kilos de Carne -->
+      <section class="bloque-tabla">
+        <h3>Conteo Total de Kilos por Tipo de Carne</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Carne</th>
+              <th>24 DIC (kg)</th>
+              <th>31 DIC (kg)</th>
+              <th>Total (kg)</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-resumen-carnes"></tbody>
+        </table>
+      </section>
+
+      <!-- Conteo de Pedidos por Salsa -->
+      <section class="bloque-tabla">
+        <h3>Conteo de Pedidos por Salsa (Charolas)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Salsa</th>
+              <th>24 DIC (pedidos/charolas)</th>
+              <th>31 DIC (pedidos/charolas)</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-resumen-salsas"></tbody>
+        </table>
+      </section>
+    </div>
+
+ <div class="listado-header">
+        <h2>Listado General de Pedidos</h2>
+        <div class="no-print" style="display:flex; gap:10px;">
+          <button type="button" onclick="imprimirListado()">Imprimir Listado</button>
+          <button type="button" onclick="confirmarLimpiezaBaseDatos()" class="btn-secondary">Limpiar BD</button>
+        </div>
+      </div>
+
+  </div>
+
+  <script src="database.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

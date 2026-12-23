@@ -1,0 +1,165 @@
+
+
+/* styles.css */
+:root {
+  --primary-color: #8b0000;
+  --bg-color: #fdf8f5;
+  --card-bg: #ffffff;
+  --border-color: #e0d0c0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 20px;
+  color: #333;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.logo-container img {
+  max-height: 60px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: #555;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+}
+
+.listado-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.bloque-tabla {
+  margin-top: 24px;
+}
+
+.bloque-tabla h3 {
+  margin-bottom: 8px;
+  color: var(--primary-color);
+  border-left: 4px solid var(--primary-color);
+  padding-left: 8px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.charola-box {
+  background: #fff8f0;
+  border: 1px solid #ffd8b0;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+}
+
+/* Tabla de pedidos y vista de impresión */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.fila-vacia td {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* Ocultar elementos en la impresión */
+@media print {
+  .no-print, .nav-buttons, button {
+    display: none !important;
+  }
+  body {
+    background: white;
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border: none;
+  }
+  .bloque-tabla {
+    page-break-inside: avoid;
+  }
+}
+
